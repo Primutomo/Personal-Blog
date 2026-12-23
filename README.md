@@ -1,6 +1,7 @@
 # Personal Blog Website
 
 > 🚧 **Work in progress:** This project is still under development, so some features may be incomplete or change.
+
 > 🤖 **AI-assisted:** This project is being built with the help of AI tools.
 
 This is a personal blog built with Astro and React. Articles are written in Markdown and stored in a type-checked content collection, with images optimized during the build. The site includes a homepage with a featured story, a filterable article index, individual article pages, and an about page. It also includes light and dark themes and follows the design references in `design/`.
