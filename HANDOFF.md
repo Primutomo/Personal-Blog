@@ -2,28 +2,36 @@
 
 ## Task
 
-Set up global styles: light and dark colors, spacing, fonts, and type scale tokens in `src/styles/global.css`.
+Fix the design review issues listed under "Issues found" in `HANDOFF.md` for the header and footer, and update `HANDOFF.md`.
 
 ## Done
 
-- Replaced the starter Bear Blog CSS in `src/styles/global.css` with Primu Tomo design tokens.
-- Added color primitives and semantic light-mode colors in `:root`, with dark-mode overrides via `[data-theme="dark"]` and `prefers-color-scheme: dark` (respecting an explicit `data-theme="light"`).
-- Added spacing (`--space-*`), radius (`--radius-tag`), font families/weights, and mobile/desktop type scale tokens (size + line height in rem, switching at `min-width: 768px`).
-- Added minimal base styles: body colors/typography, Alatsi headings without bold, `font-variant-numeric: lining-nums` on Raleway, box-sizing reset, image and form resets, and `.sr-only`.
-- Installed and imported `@fontsource/alatsi` and `@fontsource-variable/raleway` in `global.css` (Raleway uses the `"Raleway Variable"` family name).
+- Updated `SITE_TITLE` to `Primu Tomo`; header brand now renders uppercase `PRIMU TOMO` in Alatsi with `--text-brand-size` / `--text-brand-line-height`.
+- Rebuilt the header to match the design:
+  - Uses `--color-background-page` with a bottom divider (`--color-border-divider`) instead of a white background and shadow.
+  - Content constrained to 1120px with 36px total side gutter on mobile, `--space-28` vertical padding, yielding the 89px header height.
+  - Right-aligned `Articles` and `Portfolio` links using meta typography (`12/16`), `--weight-action`, and `--space-36` gap.
+  - Desktop shows `ARTICLES` and `Portfolio ↗`; mobile shows `Articles` and `Portfolio` without the arrow.
+  - Replaced Astro social icons with a divider and working light/dark theme toggle (moon icon).
+- Removed active-link underline/bold/border styling from `Header.astro` and `HeaderLink.astro`.
+- Rebuilt the footer to match the design: centered `Primutomo` title, tagline "Writing about slow travel, cycling, and design.", top divider at content width, no social icons, compact padding.
+- Reviewed against `design/desktop/home-light.png`, `design/desktop/home-dark.png`, `design/phone/home.png`, and `design/phone/home-dark.png` (the `design/mobile/` folder does not exist).
 
 ## Files changed
 
-- `src/styles/global.css`
-- `package.json`
-- `package-lock.json`
+- `src/consts.ts`
+- `src/components/Header.astro`
+- `src/components/HeaderLink.astro`
+- `src/components/Footer.astro`
 - `HANDOFF.md`
 
 ## Check
 
-- `npm run build` passes.
-- Verify light/dark tokens in DevTools when toggling the OS color scheme and `data-theme="dark"` / `data-theme="light"` on `<html>`.
-- Verify mobile type sizes below 768px and desktop type sizes at 768px and above.
-- Note: old starter pages/components still reference old starter CSS variables (`--accent`, `--gray`, etc.) and `astro.config.mjs` still configures Atkinson; those were intentionally left for page-building tasks.
+- `npm run build` passes (8 pages built).
+- Check header and footer against the design at mobile (<768px) and desktop (>=768px), in both light and dark themes.
+- Click the moon toggle to confirm it switches between light and dark tokens.
+- Note: the `Portfolio` link points to `/portfolio`, which does not exist yet.
 
 ## Issues found
+
+None.
