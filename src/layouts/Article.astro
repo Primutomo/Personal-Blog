@@ -17,7 +17,7 @@ const readingTime = '8 min read';
 
 <html lang="en">
 	<head>
-		<BaseHead title={title} description={description} image={image} />
+		<BaseHead title={title} description={description} image={image ?? undefined} />
 		<style>
 			.article-container {
 				width: min(100% - 2.25rem, 70rem);
@@ -101,12 +101,16 @@ const readingTime = '8 min read';
 			.hero-image {
 				margin-top: var(--space-36);
 			}
-			.hero-image img {
+			.hero-image img,
+			.hero-image-placeholder {
 				display: block;
 				width: 100%;
 				height: auto;
 				aspect-ratio: 9 / 5;
 				object-fit: cover;
+			}
+			.hero-image-placeholder {
+				background: color-mix(in srgb, var(--color-text-primary) 8%, transparent);
 			}
 
 			.prose {
@@ -243,14 +247,22 @@ const readingTime = '8 min read';
 				</header>
 
 				<div class="hero-image">
-					<Image
-						src={image}
-						alt={title}
-						widths={[480, 740, 960]}
-						sizes="(min-width: 70rem) 70rem, (min-width: 48rem) calc(100vw - 4rem), calc(100vw - 2.25rem)"
-						loading="eager"
-						fetchpriority="high"
-					/>
+					{image ? (
+						<Image
+							src={image}
+							alt={title}
+							widths={[480, 740, 960]}
+							sizes="(min-width: 70rem) 70rem, (min-width: 48rem) calc(100vw - 4rem), calc(100vw - 2.25rem)"
+							loading="eager"
+							fetchpriority="high"
+						/>
+					) : (
+						<div
+							class="hero-image-placeholder"
+							role="img"
+							aria-label={title}
+						></div>
+					)}
 				</div>
 
 				<div class="prose">

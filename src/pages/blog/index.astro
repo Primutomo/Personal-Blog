@@ -15,6 +15,7 @@ type Section = (typeof sections)[number];
 
 const categoryToSection: Record<string, Section> = {
 	Design: 'Creative',
+	CRAFT: 'Creative',
 	Travel: 'Self Thought',
 	Cycling: 'Self Thought',
 };
@@ -30,10 +31,12 @@ const posts = (await getCollection('blog')).sort(
 
 const entries: BlogIndexEntry[] = await Promise.all(
 	posts.map(async (post) => {
-		const [wideImage, compactImage] = await Promise.all([
-			getImage({ src: post.data.image, width: 1352, height: 640, fit: 'cover' }),
-			getImage({ src: post.data.image, width: 684, height: 296, fit: 'cover' }),
-		]);
+		const [wideImage, compactImage] = post.data.image
+			? await Promise.all([
+					getImage({ src: post.data.image, width: 1352, height: 640, fit: 'cover' }),
+					getImage({ src: post.data.image, width: 684, height: 296, fit: 'cover' }),
+				])
+			: [null, null];
 
 		return {
 			id: post.id,
@@ -48,8 +51,8 @@ const entries: BlogIndexEntry[] = await Promise.all(
 			}),
 			year: String(post.data.date.getUTCFullYear()),
 			section: getSection(post.data.category),
-			wideImage: wideImage.src,
-			compactImage: compactImage.src,
+			wideImage: wideImage?.src ?? '',
+			compactImage: compactImage?.src ?? '',
 		};
 	}),
 );

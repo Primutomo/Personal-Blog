@@ -103,13 +103,17 @@ export default function BlogIndex({ posts }: Props) {
 							>
 								<a className={styles.card} href={post.href}>
 									<div className={styles.imageWrap}>
-										<img
-											className={styles.image}
-											src={isCompact ? post.compactImage : post.wideImage}
-											alt={post.title}
-											loading={index < 2 ? 'eager' : 'lazy'}
-											decoding="async"
-										/>
+										{(isCompact ? post.compactImage : post.wideImage) ? (
+											<img
+												className={styles.image}
+												src={isCompact ? post.compactImage : post.wideImage}
+												alt={post.title}
+												loading={index < 2 ? 'eager' : 'lazy'}
+												decoding="async"
+											/>
+										) : (
+											<div className={styles.imagePlaceholder} aria-hidden="true" />
+										)}
 									</div>
 									<div className={styles.copy}>
 										<time className={styles.date} dateTime={post.dateIso}>
