@@ -1,112 +1,108 @@
 ---
-import { Image } from 'astro:assets';
+import { getImage } from 'astro:assets';
 import { getCollection } from 'astro:content';
 import BaseHead from '../../components/BaseHead.astro';
+import BlogIndex, { type BlogIndexEntry } from '../../components/BlogIndex.tsx';
 import Footer from '../../components/Footer.astro';
-import FormattedDate from '../../components/FormattedDate.astro';
 import Header from '../../components/Header.astro';
-import { SITE_DESCRIPTION, SITE_TITLE } from '../../consts';
+import { SITE_TITLE } from '../../consts';
+
+const intro =
+	"Personal notes on weekend projects, books I'm reading, and small things I noticed along the way.";
+
+const sections = ['Creative', 'Tech', 'Pop Culture', 'Self Thought'] as const;
+type Section = (typeof sections)[number];
+
+const categoryToSection: Record<string, Section> = {
+	Design: 'Creative',
+	Travel: 'Self Thought',
+	Cycling: 'Self Thought',
+};
+
+function getSection(category: string): Section {
+	const direct = sections.find((section) => section.toLowerCase() === category.toLowerCase());
+	return direct ?? categoryToSection[category] ?? 'Self Thought';
+}
 
 const posts = (await getCollection('blog')).sort(
 	(a, b) => b.data.date.valueOf() - a.data.date.valueOf(),
+);
+
+const entries: BlogIndexEntry[] = await Promise.all(
+	posts.map(async (post) => {
+		const [wideImage, compactImage] = await Promise.all([
+			getImage({ src: post.data.image, width: 1352, height: 640, fit: 'cover' }),
+			getImage({ src: post.data.image, width: 684, height: 296, fit: 'cover' }),
+		]);
+
+		return {
+			id: post.id,
+			title: post.data.title,
+			description: post.data.description,
+			href: `/blog/${post.id}/`,
+			dateIso: post.data.date.toISOString(),
+			dateLabel: post.data.date.toLocaleDateString('en-US', {
+				month: 'short',
+				day: 'numeric',
+				timeZone: 'UTC',
+			}),
+			year: String(post.data.date.getUTCFullYear()),
+			section: getSection(post.data.category),
+			wideImage: wideImage.src,
+			compactImage: compactImage.src,
+		};
+	}),
 );
 ---
 
 <!doctype html>
 <html lang="en">
 	<head>
-		<BaseHead title={SITE_TITLE} description={SITE_DESCRIPTION} />
-		<style>
-			main {
-				width: 960px;
-			}
-			ul {
-				display: flex;
-				flex-wrap: wrap;
-				gap: 2rem;
-				list-style-type: none;
-				margin: 0;
-				padding: 0;
-			}
-			ul li {
-				width: calc(50% - 1rem);
-			}
-			ul li * {
-				text-decoration: none;
-				transition: 0.2s ease;
-			}
-			ul li:first-child {
-				width: 100%;
-				margin-bottom: 1rem;
-				text-align: center;
-			}
-			ul li:first-child img {
-				width: 100%;
-			}
-			ul li:first-child .title {
-				font-size: 2.369rem;
-			}
-			ul li img {
-				margin-bottom: 0.5rem;
-				border-radius: 12px;
-			}
-			ul li a {
-				display: block;
-			}
-			.title {
-				margin: 0;
-				color: var(--color-text-primary);
-				line-height: 1;
-			}
-			.date {
-				margin: 0;
-				color: var(--color-text-secondary);
-			}
-			ul li a:hover h4,
-			ul li a:hover .date {
-				color: var(--color-text-accent);
-			}
-			ul a:hover img {
-				box-shadow: 0 2px 8px color-mix(in srgb, var(--color-neutral-ink) 12%, transparent);
-			}
-			@media (max-width: 720px) {
-				ul {
-					gap: 0.5em;
-				}
-				ul li {
-					width: 100%;
-					text-align: center;
-				}
-				ul li:first-child {
-					margin-bottom: 0;
-				}
-				ul li:first-child .title {
-					font-size: 1.563em;
-				}
-			}
-		</style>
+		<BaseHead title={`Articles | ${SITE_TITLE}`} description={intro} />
 	</head>
 	<body>
 		<Header />
-		<main>
-			<section>
-				<ul>
-					{posts.map((post) => (
-						<li>
-							<a href={`/blog/${post.id}/`}>
-								{post.data.image && (
-									<Image width={720} height={360} src={post.data.image} alt="" />
-								)}
-								<h4 class="title">{post.data.title}</h4>
-								<p class="date">
-									<FormattedDate date={post.data.date} />
-								</p>
-							</a>
-						</li>
-					))}
-				</ul>
-			</section>
+		<main class="container">
+			<h1 class="sr-only">Articles</h1>
+			<p class="intro">{intro}</p>
+			<BlogIndex client:load posts={entries} />
+			<div class="end-strip" aria-label="End of articles">
+				<span>&larr; Older notes</span>
+				<span>Thanks for reading</span>
+			</div>
 		</main>
 		<Footer />
 	</body>
 </html>
+
+<style>
+	.container {
+		width: min(100% - 3rem, 42.25rem);
+		margin-inline: auto;
+		padding-block: var(--space-56) var(--space-56);
+	}
+
+	.intro {
+		margin: 0;
+		color: var(--color-text-secondary);
+		font-family: var(--font-body);
+		font-size: var(--text-body-size);
+		line-height: var(--text-body-line-height);
+		font-weight: var(--weight-body);
+	}
+
+	.end-strip {
+		display: flex;
+		align-items: center;
+		justify-content: space-between;
+		gap: var(--space-12);
+		margin-top: var(--space-56);
+		padding-top: var(--space-24);
+		border-top: 1px solid var(--color-border-divider);
+		color: var(--color-text-secondary);
+		font-family: var(--font-body);
+		font-size: var(--text-meta-size);
+		line-height: var(--text-meta-line-height);
+		font-weight: var(--weight-body);
+	}
+</style>

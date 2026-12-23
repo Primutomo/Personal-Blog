@@ -1,0 +1,213 @@
+.controls {
+	display: flex;
+	flex-direction: column;
+	align-items: flex-start;
+	gap: var(--space-12);
+	margin-top: var(--space-36);
+}
+
+.chips {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: var(--space-8);
+}
+
+.chip {
+	min-height: 2rem;
+	padding: var(--space-4) var(--space-14);
+	border: 1px solid var(--color-border-divider);
+	border-radius: 0.25rem;
+	background: transparent;
+	color: var(--color-text-secondary);
+	font-family: var(--font-body);
+	font-size: var(--text-action-size);
+	line-height: var(--text-action-line-height);
+	font-weight: var(--weight-body);
+	cursor: pointer;
+	transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+}
+
+.chip:hover {
+	color: var(--color-text-accent);
+	border-color: var(--color-border-accent);
+}
+
+.chip[aria-pressed='true'] {
+	background: var(--color-background-tag);
+	border-color: var(--color-background-tag);
+	color: var(--color-text-tag);
+	font-weight: var(--weight-action);
+}
+
+.chip[aria-pressed='true']:hover {
+	color: var(--color-text-tag);
+	opacity: 0.9;
+}
+
+.chip:focus-visible,
+.select:focus-visible,
+.card:focus-visible {
+	outline: 2px solid var(--color-border-accent);
+	outline-offset: var(--space-4);
+}
+
+.selectWrap {
+	position: relative;
+	display: inline-flex;
+	align-items: center;
+}
+
+.select {
+	appearance: none;
+	min-height: 2rem;
+	padding: var(--space-4) 1.75rem var(--space-4) var(--space-12);
+	border: 1px solid var(--color-border-divider);
+	border-radius: 0.25rem;
+	background: transparent;
+	color: var(--color-text-secondary);
+	font-family: var(--font-body);
+	font-size: var(--text-meta-size);
+	line-height: var(--text-meta-line-height);
+	font-weight: var(--weight-body);
+	cursor: pointer;
+}
+
+.select:hover {
+	color: var(--color-text-accent);
+	border-color: var(--color-border-accent);
+}
+
+.select option {
+	background: var(--color-background-page);
+	color: var(--color-text-primary);
+}
+
+.selectIcon {
+	position: absolute;
+	right: var(--space-8);
+	color: var(--color-text-secondary);
+	pointer-events: none;
+}
+
+.rule {
+	height: 1px;
+	margin-top: var(--space-20);
+	background: var(--color-border-divider);
+}
+
+.list {
+	list-style: none;
+	margin: 2.75rem 0 0;
+	padding: 0;
+}
+
+.item + .item {
+	margin-top: var(--space-56);
+}
+
+.card {
+	display: flex;
+	flex-direction: column;
+	gap: var(--space-20);
+	color: inherit;
+	text-decoration: none;
+}
+
+.imageWrap {
+	width: 100%;
+	overflow: hidden;
+}
+
+.image {
+	display: block;
+	width: 100%;
+	height: 12.75rem;
+	object-fit: cover;
+}
+
+.compact .image {
+	height: 9.25rem;
+}
+
+.card:hover .title {
+	color: var(--color-text-accent);
+}
+
+.copy {
+	display: flex;
+	flex-direction: column;
+	align-items: flex-start;
+}
+
+.date {
+	display: block;
+	color: var(--color-text-secondary);
+	font-family: var(--font-body);
+	font-size: var(--text-meta-size);
+	line-height: var(--text-meta-line-height);
+	font-weight: var(--weight-body);
+}
+
+.title {
+	margin: var(--space-20) 0 0;
+	color: var(--color-text-primary);
+	font-family: var(--font-heading);
+	font-size: var(--text-article-title-size);
+	line-height: var(--text-article-title-line-height);
+	font-weight: var(--weight-heading);
+}
+
+.description {
+	margin: var(--space-12) 0 0;
+	color: var(--color-text-secondary);
+	font-family: var(--font-body);
+	font-size: var(--text-body-size);
+	line-height: var(--text-body-line-height);
+	font-weight: var(--weight-body);
+}
+
+.empty {
+	margin: 0;
+	padding-block: var(--space-56);
+	color: var(--color-text-secondary);
+	font-family: var(--font-body);
+	font-size: var(--text-body-size);
+	line-height: var(--text-body-line-height);
+}
+
+.srOnly {
+	position: absolute;
+	width: 1px;
+	height: 1px;
+	padding: 0;
+	margin: -1px;
+	overflow: hidden;
+	clip: rect(0, 0, 0, 0);
+	white-space: nowrap;
+	border: 0;
+}
+
+@media (min-width: 768px) {
+	.controls {
+		flex-direction: row;
+		align-items: center;
+		justify-content: space-between;
+		gap: var(--space-12);
+	}
+
+	.wide .image {
+		height: 20rem;
+	}
+
+	.compact .card {
+		display: grid;
+		grid-template-columns: 11.25rem minmax(0, 1fr);
+		align-items: center;
+		gap: 1.5rem;
+	}
+
+	.compact .image {
+		height: 8.125rem;
+	}
+}
