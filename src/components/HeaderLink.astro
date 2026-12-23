@@ -4,14 +4,31 @@ import type { HTMLAttributes } from 'astro/types';
 type Props = HTMLAttributes<'a'>;
 
 const { href, class: className, ...props } = Astro.props;
+const pathname = Astro.url.pathname.replace(import.meta.env.BASE_URL, '');
+const subpath = pathname.match(/[^\/]+/g);
+const isActive = href === pathname || href === '/' + (subpath?.[0] || '');
 ---
 
-<a href={href} class={className} {...props}>
+<a href={href} class:list={[className, { active: isActive }]} {...props}>
 	<slot />
 </a>
 <style>
 	a {
-		display: inline-block;
+		display: inline-flex;
+		align-items: center;
+		gap: var(--space-4);
 		text-decoration: none;
+		color: var(--color-text-primary);
+		font-family: var(--font-body);
+		font-size: var(--text-meta-size);
+		line-height: var(--text-meta-line-height);
+		font-weight: var(--weight-action);
+	}
+	a:hover {
+		color: var(--color-text-accent);
+	}
+	a.active {
+		text-decoration: underline;
+		text-underline-offset: var(--space-4);
 	}
 </style>

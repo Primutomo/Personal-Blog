@@ -1,35 +1,45 @@
-<footer>
+---
+import { SITE_DESCRIPTION } from '../consts';
+---
+
+<footer class="site-footer">
 	<div class="footer-inner">
-		<p class="brand">Primutomo</p>
-		<p class="tagline">Writing about slow travel, cycling, and design.</p>
+		<p class="footer-brand">Primutomo</p>
+		<p class="footer-tagline">{SITE_DESCRIPTION}</p>
 	</div>
 </footer>
-<style>
-	footer {
-		color: var(--color-text-secondary);
-	}
 
+<style>
+	.site-footer {
+		background: var(--color-background-page);
+	}
 	.footer-inner {
-		width: calc(100% - 36px);
-		max-width: 1120px;
+		width: min(100% - 2.25rem, 70rem);
 		margin-inline: auto;
-		padding-block: var(--space-32);
+		padding-block: var(--space-32) var(--space-56);
 		border-top: 1px solid var(--color-border-divider);
 		text-align: center;
 	}
-
-	.brand {
+	.footer-brand {
 		margin: 0;
 		color: var(--color-text-primary);
 		font-family: var(--font-body);
-		font-size: var(--text-action-size);
-		font-weight: var(--weight-action);
-		line-height: var(--text-action-line-height);
-	}
-
-	.tagline {
-		margin: 0;
 		font-size: var(--text-body-size);
 		line-height: var(--text-body-line-height);
+		font-weight: var(--weight-action);
+	}
+	.footer-tagline {
+		margin: var(--space-4) 0 0;
+		color: var(--color-text-secondary);
+		font-family: var(--font-body);
+		font-size: var(--text-action-size);
+		line-height: var(--text-action-line-height);
+		font-weight: var(--weight-body);
+	}
+
+	@media (min-width: 768px) {
+		.footer-inner {
+			width: min(100% - 4rem, 70rem);
+		}
 	}
 </style>
